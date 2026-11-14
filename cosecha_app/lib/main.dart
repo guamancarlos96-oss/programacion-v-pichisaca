@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'models/cosecha.dart';
 import 'screens/detalle_cosecha.dart';
+import 'screens/formulario_cosecha.dart';
 
 void main() => runApp(const CosechaApp());
 
@@ -34,12 +35,17 @@ class _ListaCosechasState extends State<ListaCosechas> {
     Cosecha(codigo: 'C005', finca: 'El Progreso', cultivo: 'Cacao', kilogramos: 500),
   ];
 
-  void _agregar() {
-    setState(() {
-      final n = (_cosechas.length + 1).toString().padLeft(3, '0');
-      _cosechas.add(Cosecha(
-          codigo: 'C$n', finca: 'Nueva finca', cultivo: 'Cacao', kilogramos: 300));
-    });
+  Future<void> _abrirFormulario() async {
+    final n = (_cosechas.length + 1).toString().padLeft(3, '0');
+    final nueva = await Navigator.push<Cosecha>(
+      context,
+      MaterialPageRoute(
+        builder: (_) => FormularioCosecha(codigo: 'C$n'),
+      ),
+    );
+    if (nueva != null) {
+      setState(() => _cosechas.add(nueva));
+    }
   }
 
   @override
@@ -68,7 +74,7 @@ class _ListaCosechasState extends State<ListaCosechas> {
         },
       ),
       floatingActionButton: FloatingActionButton(
-        onPressed: _agregar,
+        onPressed: _abrirFormulario,
         child: const Icon(Icons.add),
       ),
     );
